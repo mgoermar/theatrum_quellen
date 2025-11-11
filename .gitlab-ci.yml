@@ -1,0 +1,43 @@
+image: python:latest
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+stages:
+  - badge
+  - release
+
+badge:
+  stage: badge
+  before_script:
+    - python -V
+    - pip install virtualenv
+    - virtualenv venv
+    - source venv/bin/activate
+    - pip install anybadge
+  script:
+    - mkdir ./version
+    - echo $CI_COMMIT_TAG
+    - anybadge --label=Version --file=version/version.svg --color=teal --value=$CI_COMMIT_TAG
+  artifacts:
+    paths:
+      - ./version/
+  only:
+    - tags
+
+release_job:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  script:
+    - echo $CI_COMMIT_TAG
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: 'QuidEx-wh $CI_COMMIT_TAG'
+    description: 'Release $CI_COMMIT_TAG'
+  only:
+    - tags

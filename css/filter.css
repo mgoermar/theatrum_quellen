@@ -1,0 +1,9 @@
+#filter_enabled_container {
+    margin-bottom: 16px;
+}
+
+input-range {
+    --sliderColor: #cccccc;
+    --sliderCircleColor: #0d6efd;
+    --sliderFocusBorderColor: #cc0000;
+}

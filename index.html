@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="css/css.css"/>
+        <link rel="stylesheet" href="css/menu.css"/>
+        <link rel="stylesheet" href="css/settings.css"/>
+        <link rel="stylesheet" href="css/filter.css"/>
+        <link rel="stylesheet" href="css/graph.css"/>
+
+        <script src="js/bootstrap.bundle.min.js" defer></script>
+        <script src="js/plotly-basic-2.29.1.min.js" defer></script>
+        <script src="js/i18next.min.js" defer></script>
+        <script src="js/ui/InputRange.js" defer></script>
+        <script type="module" src="js/main.js" defer></script>
+        <title></title>
+    </head>
+    <body>
+        <header>
+            <nav role="navigation">
+                <div class="offcanvas offcanvas-start" tabindex="-1" id="navigation" aria-labelledby="navigation_label">
+                    <div class="offcanvas-header">
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <div id="menu_content">
+                            <ul id="menu_list"></ul>
+                            <div id="menu_footer">
+                                <!--<a target="_blank" href="https://www.hu-berlin.de"><img id="img_hu_logo" src="img/hu_logo.svg" alt="HU Berlin Logo"></a>
+                                <a target="_blank" href="https://www.hu-berlin.de">Was ist wichtig? Schlüsselstellen in der Literatur</a>-->
+
+                                <!--<div id="menu_footer_gitlab_container">
+                                    <span id="menu_footer_algorithm_container">
+                                        <img class="img_gitlab" src="img/gitlab.svg" alt="Gitlab"><span><a target="_blank" href="https://scm.cms.hu-berlin.de/schluesselstellen/quid">Algorithmus<br/>Repository</a></span>
+                                    </span>
+                                        <span id="menu_footer_website_container">
+                                        <img class="img_gitlab" src="img/gitlab.svg" alt="Gitlab"><span><a target="_blank" href="https://scm.cms.hu-berlin.de/schluesselstellen/quidex-wh">Webseite<br/>Repository</a></span>
+                                    </span>
+                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="navigation_toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+            <h1></h1>
+            <img id="img_passage_chart" src="img/passage_chart.svg" alt="Passage Chart">
+            <img id="img_filter" src="img/filter.svg" alt="Filter">
+            <img id="img_help" src="img/help.svg" alt="Help">
+            <div id="settings_container">
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="settings" aria-labelledby="settings_title">
+                    <div class="offcanvas-header">
+                        <h5 id="settings_title" class="i18next" data-i18n="settings_title">Einstellungen</h5>
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <div id="settings_show_all_container" class="settings_container">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="settings_show_all_check_box">
+                                <label class="form-check-label i18next" data-i18n="settings_show_all_label" for="settings_show_all_check_box">Alle gefundenen Zitate hervorheben</label>
+                                <label id="settings_show_all_description" class="form-check-label i18next settings_description" data-i18n="settings_show_all_description" for="settings_show_all_check_box">Es werden alle gefundenen Stellen im literarischen Werk und ausgewählten Interpretationstext hervorgehoben.</label>
+                            </div>
+                        </div>
+
+                        <div id="settings_show_short_container" class="settings_container">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="settings_show_short_check_box">
+                                <label class="form-check-label i18next" data-i18n="settings_show_short_label" for="settings_show_short_check_box">Nur kurze Zitate hervorheben</label>
+                                <label id="settings_show_short_description" class="form-check-label i18next settings_description" data-i18n="settings_show_short_description" for="settings_show_short_check_box">Es werden nur die kurzen Zitate (< 5 Wörter) hervorgehoben.</label>
+                            </div>
+                        </div>
+
+                        <div id="settings_show_not_quoted_fuzzy_container" class="settings_container">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="settings_show_not_quoted_fuzzy_check_box">
+                                <label class="form-check-label i18next" data-i18n="settings_show_not_quoted_fuzzy_label" for="settings_show_not_quoted_fuzzy_check_box">Nicht zitierte Textteile werden verschwommen dargestellt</label>
+                                <label id="settings_show_not_quoted_fuzzy_description" class="form-check-label i18next settings_description" data-i18n="settings_show_not_quoted_fuzzy_description" for="settings_show_not_quoted_fuzzy_check_box">Nicht zitierte Textteile werden verschwommen dargestellt.</label>
+                            </div>
+                        </div>
+
+                        <div id="settings_invert_passage_highlight" class="settings_container">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="settings_chbx_invert_passage_highlight">
+                                <label class="form-check-label i18next" data-i18n="settings_invert_passage_highlight" for="settings_chbx_invert_passage_highlight">Stellen invertieren</label>
+                                <label id="settings_invert_passage_highlight_description" class="form-check-label i18next settings_description" data-i18n="settings_invert_passage_highlight_description" for="settings_chbx_invert_passage_highlight">TBD</label>
+                            </div>
+                        </div>
+
+                        <div id="settings_hide_scrollbars" class="settings_container">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="settings_hide_scrollbars_check_box">
+                                <label class="form-check-label i18next" data-i18n="settings_hide_scrollbars" for="settings_hide_scrollbars_check_box">Scrollbars nicht anzeigen</label>
+                                <label id="settings_hide_scrollbars_description" class="form-check-label i18next settings_description" data-i18n="settings_hide_scrollbars_description" for="settings_hide_scrollbars_check_box">TBD</label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <img id="img_settings" src="img/settings.svg" alt="Settings">
+            </div>
+        </header>
+        <main id="main_container">
+            <div class="offcanvas offcanvas-end border-top" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvas_passage_graph">
+                <div class="offcanvas-header">
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div id="offcanvas_passage_graph_body" class="offcanvas-body"></div>
+            </div>
+            <div id="map_container">
+                <canvas id="map"></canvas>
+            </div>
+            <div id="source_and_target_container">
+                <div id="source_container"></div>
+                <div id="target_main_container">
+                    <div id="target_text_container"></div>
+                    <div id="target_link_and_statistics_container">
+                        <div id="target_link_container"></div>
+                        <div id="statistics_container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="device_info_container" data-bs-keyboard="false" tabindex="-1" aria-labelledby="device_info_title" aria-hidden="false" role="dialog">
+                <div class="modal-dialog modal-dialog-scrollable modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="device_info_title">Info</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" id="device_info_content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="filter_dialog_container" data-bs-keyboard="false" tabindex="-1" aria-labelledby="filter_dialog_title" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title i18next" data-i18n="filter_title" id="dialog_filter_title">Filter</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid">
+                                <div id="filter_enabled_container" class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="chbx_filter_enabled">
+                                    <label class="form-check-label i18next" data-i18n="filter_enabled" for="chbx_filter_enabled"></label>
+                                </div>
+
+                                <div class="row row-cols-auto align-items-center">
+                                    <div class="col col-2">
+                                        <label id="label_min_citation_count" class="i18next" data-i18n="filer_citation_count">Citation count range:</label>
+                                    </div>
+                                    <div class="col col-3 align-self-start py-2">
+                                        <input-range id="input_citation_count" min-range="0" max-range="1000"></input-range>
+                                    </div>
+                                    <div class="col">
+                                        <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" class="i18next" data-i18n="tooltip_citation_count" title="TBD">
+                                            <img id="img_help_citation_count_new" src="img/help.svg" alt="Help">
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="row row-cols-auto align-items-center">
+                                    <div class="col col-2">
+                                        <label id="label_segment_count" class="i18next" data-i18n="filter_segment_count">Segment count:</label>
+                                    </div>
+                                    <div class="col col-3 align-self-start py-2">
+                                        <input-range id="input_segment_count" min-range="0" max-range="1000"></input-range>
+                                    </div>
+                                    <div class="col">
+                                        <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" class="i18next" data-i18n="tooltip_segment_count" title="TBD">
+                                            <img id="img_help_segment_count" src="img/help.svg" alt="Help">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary i18next" data-i18n="close" data-bs-dismiss="modal">Close</button>
+                            <button id="btn_filter_save" type="button" class="btn btn-primary i18next" data-i18n="save">Save changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

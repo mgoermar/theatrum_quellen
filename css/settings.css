@@ -1,0 +1,22 @@
+#settings_container {
+}
+
+#img_settings {
+  position: relative;
+  margin-right: 24px;
+  width: 40px;
+  height: 40px;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.settings_description {
+  position: relative;
+  font-size: 0.9em;
+  margin-left: -2.5rem;
+  margin-top: 8px;
+}
+
+.settings_container:not(:first-child) {
+  margin-top: 24px;
+}
